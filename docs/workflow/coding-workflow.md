@@ -5,7 +5,7 @@ tracks:
   - .github/workflows/ci.yml
   - .github/workflows/publish.yml
   - .husky/pre-commit
-last_reviewed: 2026-11-21
+last_reviewed: 2026-11-30
 ---
 
 # Coding workflow — @vaubaan/harness
@@ -62,13 +62,25 @@ pushing a `v<semver>` tag that publishes to npmjs.
 ## 4. Branch model
 
 - Trunk-based: `main` is the default and only long-lived branch.
-- Branches `<kind>/<slug>` (`feat/…`, `fix/…`, `docs/…`), or
-  `agent/<slug>` for agent-driven work; short-lived, rebased on `main`
-  before merge.
-- The slug says what the branch does (`agent/pillars-on-demand`). A
-  branch named after a conversation or a ticket number alone
-  (`conv/261121-a75976`) is renamed before its first commit: nobody can
-  tell two of them apart in a list.
+- One branch per intent, named `<type>/<intent-slug>` with the commit
+  types: `feat`, `fix`, `docs`, `refactor`, `test`, `ci`, `chore`, or
+  `harn` for a change of this repository's own harness (its pillars,
+  generated files). Example: `feat/connect-google-calendar`.
+  Short-lived, rebased on `main` before merge.
+- **Agent conversations (Subcode platform).** A conversation's worktree
+  starts on a provisional `conv/<yymmdd-6hex>` branch (or directly on
+  `feat/<intent-slug>` when launched on a story). The agent renames it
+  **before its first push**: `git branch -m <type>/<intent-slug>`. If the
+  name already exists, locally or on `origin`, suffix `-2`, `-3`. If the
+  branch was already pushed under the old name, push the new one, then
+  `git push origin --delete <old>`.
+- Next intent in the same conversation, once the first is merged:
+  `git switch -c <type>/<intent-slug> origin/main` in the same worktree.
+  One branch per intent, one after the other. The platform reads the
+  worktree's HEAD, keeps every branch of a conversation and never
+  deletes one.
+- Source of the rule: ADR `the-agent-names-its-branch-after-the-intent`
+  in `vaubaan/code` (outside this repository).
 - Several branches may be in flight at once. Before a wide change, list
   them (`git worktree list`, `git branch -a`) and keep out of the files
   another one is rewriting; merge `main` into a trial copy of the other
