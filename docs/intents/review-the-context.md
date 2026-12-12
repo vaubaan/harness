@@ -3,7 +3,7 @@ title: Review the context with the agent
 status: implemented
 actors: [maintainer, coding-agent]
 spec: ../spec/coding-agent-harness.md
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-12
 ---
 
 # Review the context with the agent
@@ -51,4 +51,11 @@ spec: ../spec/coding-agent-harness.md#104-view-and-review
 requires: doc
 creates: lesson
 anchors: src/lessons/collect.ts, src/skills/harn-self-improve.skill.md, src/commands/harn-improve.cmd.md, tests/integration/lessons.test.ts
+spec: ../spec/coding-agent-harness.md#105-lessons-from-reviews
+
+### Move a rule out of one engine's private memory
+
+requires: doc
+creates: lesson
+anchors: src/lessons/collect.ts, src/skills/harn-self-improve.skill.md, tests/integration/lessons.test.ts
 spec: ../spec/coding-agent-harness.md#105-lessons-from-reviews

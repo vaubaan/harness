@@ -5,7 +5,6 @@ description: |
   `vercel.json`, the `package.json` scripts, the repo's branch/PR
   config, and proposes the 5 required sections (CI / env variants /
   PR process / branches / release).
-engines: [claude-code, codex-cli, opencode]
 requires: [multi-step]
 pillars: [workflow]
 tags: [workflow, doc, writer, ci]

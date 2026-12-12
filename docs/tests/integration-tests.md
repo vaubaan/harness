@@ -4,7 +4,7 @@ tracks:
   - vitest.config.ts
   - tests/integration/**/*.ts
   - tests/fixtures/legacy-0.9/manifest.json
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-12
 ---
 
 # Integration test plan
@@ -68,9 +68,9 @@ last_reviewed: 2026-11-21
   Low priority: the self-application in CI runs the binary.
 - ⚠️ **Overrides loaded from a real worktree** (spec §11) — only
   temporary projects are used.
-- ⚠️ **Lessons from Codex and OpenCode conversations** (spec §10.5) —
-  only the Claude Code history format is read and tested; the other
-  two are an open question of the spec.
+- ⚠️ **Lessons from Codex, OpenCode and Antigravity CLI conversations**
+  (spec §10.5) — only the Claude Code history and memory formats are
+  read and tested; the others are an open question of the spec.
 - ⚠️ **`harn-doc-audit` and the writer skills** (spec §10.1) — skills are
   prompts; their output needs an engine and is judged by review, not by
   the suite.

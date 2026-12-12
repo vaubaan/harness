@@ -4,7 +4,7 @@ tracks:
   - src/lessons/collect.ts
   - src/skills/harn-self-improve.skill.md
   - tests/integration/lessons.test.ts
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-12
 ---
 
 # Lessons from reviews — handbook
@@ -28,7 +28,8 @@ last_reviewed: 2026-11-21
 - The wording match is deliberately broad (`lint`, `missing`, `review`…): `lint:cross-links` in a subject matches. The skill sorts; the collector never decides.
 - Claude Code stores a project's history under `~/.claude/projects/<repo path, every non-alphanumeric character as ->`: a repository moved or opened from a worktree has its own history folder.
 - Messages sent while the agent works are `queue-operation` entries, not `user` ones, and often reach the conversation as a `user` message too: the reader dedupes by text per file. They are the strongest signal of a correction.
-- Codex and OpenCode histories are not read yet (spec §15.2).
+- The memory folder is `memory/` in that same history folder, so it follows the same path rule: a worktree sees the memory of its own path, often none. `MEMORY.md` is only an index; `user` and `reference` facts are skipped by their frontmatter type, a file without one is read.
+- Codex, OpenCode and Antigravity CLI histories and memories are not read yet (spec §15.2).
 
 ## Debug
 

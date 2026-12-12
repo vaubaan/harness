@@ -87,6 +87,10 @@ The first question is always: does the behavior visible to the user
 change? Skip a step whose pillar is inactive, or propose the pillar when
 the table above says so.
 
+A `/harn-…` command exists only on engines that read command files.
+Where it does not (Codex, Antigravity CLI), load the skill `AGENTS.md`
+names next to it, by its id.
+
 | The user says | Reflex | Never |
 |---|---|---|
 | "I want the user to be able to…", "add a feature" | Talk until you converge, then `/harn-intent`. Show the intent, wait for validation, then code. | Open the code first. Write the intent after the code. |

@@ -1,4 +1,5 @@
 import type { Engine } from "../types.js";
+import { antigravityRenderer } from "./antigravity.js";
 import { claudeCodeRenderer } from "./claude-code.js";
 import { codexCliRenderer } from "./codex-cli.js";
 import type { Renderer } from "./common.js";
@@ -8,6 +9,7 @@ export const RENDERERS: Record<Engine, Renderer> = {
   "claude-code": claudeCodeRenderer,
   "codex-cli": codexCliRenderer,
   opencode: opencodeRenderer,
+  antigravity: antigravityRenderer,
 };
 
 export function getRenderer(engine: Engine): Renderer {

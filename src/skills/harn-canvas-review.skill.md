@@ -5,7 +5,6 @@ description: |
   meta database, keeps it live while the human talks or comments, applies
   each comment to its source with the writer rules of its pillar, and
   answers in the thread. Never commits; the human keeps or discards.
-engines: [claude-code, codex-cli, opencode]
 requires: [multi-step, inline-exec]
 tags: [view, review, doc]
 ---

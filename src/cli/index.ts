@@ -45,7 +45,8 @@ function parseList(raw: string | undefined): string[] | undefined {
     .filter(Boolean);
 }
 
-const ENGINES_HELP = "comma-separated engines to render: claude-code, codex-cli, opencode";
+const ENGINES_HELP =
+  "comma-separated engines to render: claude-code, codex-cli, opencode, antigravity";
 
 const program = new Command();
 

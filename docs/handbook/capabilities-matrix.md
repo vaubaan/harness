@@ -5,9 +5,10 @@ tracks:
   - src/renderers/common.ts
   - src/renderers/claude-code.ts
   - src/renderers/codex-cli.ts
+  - src/renderers/agents-skills.ts
   - src/renderers/opencode.ts
   - src/parser/schemas.ts
-last_reviewed: 2026-10-27
+last_reviewed: 2026-12-12
 ---
 
 # Capabilities matrix — handbook
@@ -30,7 +31,7 @@ How a skill's `engines:` and `requires:` decide whether, and how, it is rendered
 - A skipped skill takes its command with it: `render()` only renders a command whose `invokes_skill` was rendered on that engine, and the umbrella lists neither.
 - `DEGRADED_CAPABILITIES` is not checked against `CAPABILITIES_MATRIX`: a capability listed as degraded but absent from the matrix is simply skipped. Keep both tables consistent.
 - Warnings are not deduplicated: three skills requiring `multi-step` give three codex-cli warnings. Deliberate, it names each affected skill.
-- Today every engine supports every capability: the skip branch is unreachable until a capability is removed from an engine's matrix, and the only live degradation is `codex-cli` + `multi-step`.
+- Today every engine supports every capability: the skip branch is unreachable until a capability is removed from an engine's matrix, and the only live degradations are `multi-step` on `codex-cli` and on `antigravity` (subagents undocumented for its CLI, so degraded until checked).
 
 ## Debug
 

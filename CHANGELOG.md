@@ -5,6 +5,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **Antigravity CLI engine** (`--engines=antigravity`): `AGENTS.md` and `.agents/skills/`, the folder Codex reads too; with both engines each skill is rendered once, and dropping `codex-cli` no longer drops the skills an Antigravity agent reads. Paths checked against Antigravity's documentation, the engine not run: [research note](docs/research/2026-12-12-antigravity-cli.md). No `.agents/rules/` and no `.agents/hooks.json`, for the reasons the note gives.
+- `lessons collect`: the opt-in `claude-code` source also reads the working rules kept in Claude Code's memory folder (`feedback` and `project` facts, never `user` or `reference`); `/harn-improve` proposes to move each one into the pillar every engine reads.
+
+### Changed
+- `AGENTS.md` names every skill its doc-first rules cite by its id, followed by its command when a rendered engine has one (`harn-intent-writer`, `/harn-intent <verb + object>`): on Codex and Antigravity CLI, which have no command files, the id is what the agent loads. `harn-guide` says so.
+- Shipped skills no longer list their engines: they are rendered for every engine, including those added later.
+
+### Migration
+- Nothing to do: `update .` rewrites `AGENTS.md`. To add Antigravity CLI, re-run `init . --engines=<your engines>,antigravity`. A project skill or override that lists `engines:` is not rendered for `antigravity` until the list names it, or drops the field.
+
 ## [3.0.1] — 2026-11-22
 
 ### Fixed

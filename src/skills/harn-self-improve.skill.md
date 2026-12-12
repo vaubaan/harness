@@ -6,7 +6,6 @@ description: |
   it, agent conversations; proposes for each the rule that would have
   prevented it, with its evidence, and writes the accepted ones in the
   right project pillar.
-engines: [claude-code, codex-cli, opencode]
 requires: [multi-step, inline-exec]
 tags: [review, quality, workflow, doc]
 ---
@@ -51,6 +50,11 @@ of the harness).
    `docs/skills/`): a group that a rule already covers is reported as
    **rule present, not followed**, with the rule's file and line, never
    proposed again.
+   An event whose signal is **rule kept in the engine's private memory**
+   is a rule the human already gave one engine, which the others never
+   read: it needs no threshold. Unless a pillar already holds it, propose
+   it as one lesson, its evidence the memory file. A fact that only
+   matters to one conversation or one person is not a rule: drop it.
 4. **Propose** one lesson per group, in `.vaubaan/lessons/lessons.json`:
    `[{ "id", "rule", "evidence": [refs], "seen", "domain": "project" | "harness", "pillar": "<file § section>", "status": "proposed" }]`.
    One sentence per rule, stated so it can be checked. Where it goes:
@@ -65,7 +69,8 @@ of the harness).
    Run `npx @vaubaan/harness view`: the Lessons view shows them. Present
    them to the human, most seen first, with one line of evidence each.
 5. **Apply** the accepted ones with the pillar's writer rules; mark them
-   `accepted`. Mark the refused ones `rejected` and keep them: they must
+   `accepted`. For a rule that came from an engine's memory, tell the
+   human the memory file can now go: the pillar is its single place. Mark the refused ones `rejected` and keep them: they must
    not come back. Run `npx @vaubaan/harness lint`.
 6. **Measure** on the next run: a patch that came back after the date of
    an accepted rule is reported as **rule not followed**, with the new

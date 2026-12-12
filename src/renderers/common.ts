@@ -115,6 +115,12 @@ export function buildUmbrellaBody(extras: UmbrellaExtras): string {
         : `\`${s.meta.id}\``;
     return `- ${label} — ${s.meta.description.split("\n")[0]}`;
   });
+  // A skill cited in a rule is named by its id, the trigger on engines without
+  // command files (Codex, Antigravity CLI), then by its command when one is rendered.
+  const invoke = (id: string, args = ""): string => {
+    const trigger = triggersBySkill.get(id)?.[0];
+    return trigger ? `\`${id}\`, \`${trigger}${args}\`` : `\`${id}\``;
+  };
   const has = (pillar: PillarId): boolean => extras.activePillars.has(pillar);
   const exposes = (id: string): boolean => extras.availableSkills.some((s) => s.meta.id === id);
   const when = (condition: boolean, ...lines: string[]): string[] => (condition ? lines : []);
@@ -174,20 +180,20 @@ export function buildUmbrellaBody(extras: UmbrellaExtras): string {
     "",
     ...when(
       has("intents"),
-      "- Visible change of behavior → a `proposed` intent first (`/harn-intent <verb + object>`), never the code first.",
+      `- Visible change of behavior → a \`proposed\` intent first (${invoke("harn-intent-writer", " <verb + object>")}), never the code first.`,
     ),
     "- Missing spec for a subsystem you touch → **do not code**, report the gap.",
     ...when(
       has("decisions"),
-      "- Implicit structural decision in your changes → an ADR (`/harn-decision`).",
+      `- Implicit structural decision in your changes → an ADR (${invoke("harn-decision-record-writer")}).`,
     ),
     ...when(
       has("handbook"),
-      "- Changed feature behavior → update the matching handbook (`/harn-handbook`).",
+      `- Changed feature behavior → update the matching handbook (${invoke("harn-handbook-writer")}).`,
     ),
     ...when(
       exposes("harn-drift-detector"),
-      "- Suspected code ↔ doc drift → `/harn-drift` before moving on.",
+      `- Suspected code ↔ doc drift → ${invoke("harn-drift-detector")} before moving on.`,
     ),
     "",
     "## Checks",

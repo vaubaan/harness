@@ -6,7 +6,7 @@
     "codex-cli",
     "opencode"
   ],
-  "renderedAt": "2026-11-22T15:01:06.558Z",
+  "renderedAt": "2026-12-12T18:14:14.582Z",
   "files": [
     ".agents/skills/harn-canvas-review/SKILL.md",
     ".agents/skills/harn-decision-record-writer/SKILL.md",
@@ -67,11 +67,11 @@
     ".claude/skills/harn-decision-record-writer/SKILL.md": "4e157ca5db39d8b87df14ebe1c4e025e3fcdd887736d648d9874a92d09f640a5",
     ".claude/skills/harn-doc-audit/SKILL.md": "5becb9e568e5c6f82c7f860ddebe3ebba7d37e2e4f280fe44d2cb9dfe1b11688",
     ".claude/skills/harn-drift-detector/SKILL.md": "2b76589125e76d5dc3959fbba6f98b7c18b51d163216c6e4ce34cc477c2a6bf5",
-    ".claude/skills/harn-guide/SKILL.md": "39c7ff60917a28365c61466889387c0c2ccfc701297ba869c8b58f8b450410cb",
+    ".claude/skills/harn-guide/SKILL.md": "2e96f996a86726d6fe2d2b254fb83102c398f135e74571563b8c3518c4a69983",
     ".claude/skills/harn-handbook-writer/SKILL.md": "dc998e457e92f883cfc854fb45543df770be5f0fcbf088e50faf5b81e1e2bfca",
     ".claude/skills/harn-intent-writer/SKILL.md": "f7e22cc773a0c1ef16b2871af94f0d59eef6dcf3f9c846e71d46ec34ccb1b3b1",
     ".claude/skills/harn-readme-writer/SKILL.md": "adbc8a622d44f0c2b411c45bb3b31f108ec6a4f9378fd86fd5c84d337774f21c",
-    ".claude/skills/harn-self-improve/SKILL.md": "a9e34b0d9f026e0a669eab9c9d7b9a25ed80be3a6eb2d8035835fc5e4c82e3de",
+    ".claude/skills/harn-self-improve/SKILL.md": "87acc77f89700c34913ea9aa3d0a98c79ee805d19a0f3b0d158ee5a6fc65dc79",
     ".claude/skills/harn-spec-writer/SKILL.md": "215c7951b8b7d4621a5bf553824baa3709866a248d135a1974e674f035e07765",
     ".claude/skills/harn-test-plan-writer/SKILL.md": "7f9a1ebdd8eb66e4ce9637ee884e0593d2f08d92ba5a47910215547cfe3d1e6b",
     ".claude/skills/harn-upgrade/SKILL.md": "91617f346bc09027c4952b073a8e48fac24856634ba1401053fdb7744b6f9581",
@@ -92,11 +92,11 @@
     ".agents/skills/harn-decision-record-writer/SKILL.md": "4e157ca5db39d8b87df14ebe1c4e025e3fcdd887736d648d9874a92d09f640a5",
     ".agents/skills/harn-doc-audit/SKILL.md": "5becb9e568e5c6f82c7f860ddebe3ebba7d37e2e4f280fe44d2cb9dfe1b11688",
     ".agents/skills/harn-drift-detector/SKILL.md": "2b76589125e76d5dc3959fbba6f98b7c18b51d163216c6e4ce34cc477c2a6bf5",
-    ".agents/skills/harn-guide/SKILL.md": "39c7ff60917a28365c61466889387c0c2ccfc701297ba869c8b58f8b450410cb",
+    ".agents/skills/harn-guide/SKILL.md": "2e96f996a86726d6fe2d2b254fb83102c398f135e74571563b8c3518c4a69983",
     ".agents/skills/harn-handbook-writer/SKILL.md": "dc998e457e92f883cfc854fb45543df770be5f0fcbf088e50faf5b81e1e2bfca",
     ".agents/skills/harn-intent-writer/SKILL.md": "f7e22cc773a0c1ef16b2871af94f0d59eef6dcf3f9c846e71d46ec34ccb1b3b1",
     ".agents/skills/harn-readme-writer/SKILL.md": "adbc8a622d44f0c2b411c45bb3b31f108ec6a4f9378fd86fd5c84d337774f21c",
-    ".agents/skills/harn-self-improve/SKILL.md": "a9e34b0d9f026e0a669eab9c9d7b9a25ed80be3a6eb2d8035835fc5e4c82e3de",
+    ".agents/skills/harn-self-improve/SKILL.md": "87acc77f89700c34913ea9aa3d0a98c79ee805d19a0f3b0d158ee5a6fc65dc79",
     ".agents/skills/harn-spec-writer/SKILL.md": "215c7951b8b7d4621a5bf553824baa3709866a248d135a1974e674f035e07765",
     ".agents/skills/harn-test-plan-writer/SKILL.md": "7f9a1ebdd8eb66e4ce9637ee884e0593d2f08d92ba5a47910215547cfe3d1e6b",
     ".agents/skills/harn-upgrade/SKILL.md": "91617f346bc09027c4952b073a8e48fac24856634ba1401053fdb7744b6f9581",
@@ -113,8 +113,8 @@
     ".opencode/commands/harn-test-plan.md": "3559bb254654a797d2d3c87ee2929630e9615925e6fa6c357598c97fabc036e2",
     ".opencode/commands/harn-upgrade.md": "4629eab9e4e65585f1da065ffbdda16d2354cadbf3ea070cc384c9eb51c0c68d",
     ".opencode/commands/harn-workflow.md": "620488913f49b49b92698aa83b8194ab5bb7bfdf85441875b8d52fde1dba775a",
-    "AGENTS.md": "39f96ed8bfc632d804d1b59670b58fae4a4cdf7e684f8e9a913106bad94e4d99",
+    "AGENTS.md": "881155366129b022798138e8e3aa926152815ca18f3e755773250878a45a06ac",
     "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
-    "docs/intents/README.md": "f7438cb2b10a7257a69992f4a0cdbbe38f0f3f345959ff44de55d28bfea23ccd"
+    "docs/intents/README.md": "df3725745068c8ca17eeaf7c017c6e772922bc6eb22586e07fe634bf02c0c68c"
   }
 }

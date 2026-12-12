@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { initCommand } from "../../src/cli/init.js";
 import { MANIFEST_FILENAME, readManifest } from "../../src/cli/manifest.js";
 import { renderCommand } from "../../src/cli/render.js";
+import { generatedFresh } from "../../src/linters/generated-fresh.js";
 import { ENGINES, ENGINE_ROOT_DIR } from "../../src/types.js";
 
 const PACKAGE_DIR = resolve(__dirname, "..", "..", "src");
@@ -42,9 +43,9 @@ describe("initCommand integration — multi-engine harness", () => {
       const exposedSkillCount = result.filesWritten.filter((p) => p.includes("/skills/")).length;
       expect(exposedSkillCount).toBeGreaterThan(0);
 
-      // Codex has no command files: custom prompts are deprecated in favour of skills.
+      // Codex and Antigravity CLI have no command files: each skill is its own command.
       const cmdCount = result.filesWritten.filter((p) => p.includes("/commands/")).length;
-      if (engine === "codex-cli") expect(cmdCount).toBe(0);
+      if (engine === "codex-cli" || engine === "antigravity") expect(cmdCount).toBe(0);
       else expect(cmdCount).toBeGreaterThan(0);
 
       // No engine settings, hook or plugin is ever written.
@@ -110,6 +111,27 @@ describe("initCommand integration — multi-engine harness", () => {
     expect(existsSync(join(sandbox, ".opencode"))).toBe(false);
     expect(existsSync(userFile)).toBe(true);
     expect(existsSync(join(sandbox, ".claude", "skills", "harn-doc-audit", "SKILL.md"))).toBe(true);
+  });
+
+  it("re-init without codex-cli keeps .agents/skills/ for antigravity, still checked by generated-fresh", () => {
+    initCommand({
+      targetDir: sandbox,
+      engines: ["codex-cli", "antigravity"],
+      packageDir: PACKAGE_DIR,
+    });
+    const result = initCommand({
+      targetDir: sandbox,
+      engines: ["antigravity"],
+      packageDir: PACKAGE_DIR,
+    });
+
+    const skill = ".agents/skills/harn-doc-audit/SKILL.md";
+    expect(result.staleFilesRemoved).toEqual([]);
+    expect(readManifest(sandbox)?.engines).toEqual(["antigravity"]);
+    expect(readManifest(sandbox)?.files).toContain(skill);
+    expect(generatedFresh.run(sandbox)).toEqual([]);
+    writeFileSync(join(sandbox, skill), "local edit\n");
+    expect(generatedFresh.run(sandbox).map((issue) => issue.file)).toEqual([skill]);
   });
 
   it("rejects unknown engine", () => {

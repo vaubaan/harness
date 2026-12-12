@@ -5,7 +5,6 @@ description: |
   file. Asks the core questions (vision, vocabulary, out of scope,
   domain), produces a tech-agnostic draft, and submits it for human
   validation before writing.
-engines: [claude-code, codex-cli, opencode]
 requires: [multi-step]
 tags: [spec, doc, writer]
 ---

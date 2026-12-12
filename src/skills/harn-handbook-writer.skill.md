@@ -5,7 +5,6 @@ description: |
   read quickly in the code (entry points, cross-file invariants, traps,
   config living outside the repo, manual procedures). Never a paraphrase of
   the code. Keeps the `tracks: [...]` frontmatter valid for drift detection.
-engines: [claude-code, codex-cli, opencode]
 requires: [multi-step]
 pillars: [handbook]
 tags: [handbook, doc, writer]
