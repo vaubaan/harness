@@ -2,7 +2,7 @@
 
 > **Status:** stable, 3.0 contract. The harness (`@vaubaan/harness`)
 > *harnesses* a project directory so that a coding agent (claude-code /
-> codex-cli / opencode) is immediately productive in it, and provides
+> codex-cli / opencode / antigravity) is immediately productive in it, and provides
 > the skills that *keep alive* the project's **doc**: a core of two
 > pillars (README.md at the root + spec under `docs/`) and the pillars a
 > project adds when it needs them (decisions, handbook, tests, workflow,
@@ -18,7 +18,7 @@ The harness reasons with these words:
   instructions), skills (capabilities), commands (slash-commands). No
   daemon, no runtime service.
 - **Engine** — target coding agent: `claude-code | codex-cli |
-  opencode`. Each has its own native skills/commands layout (see §4.3).
+  opencode | antigravity` (Antigravity CLI, `agy`). Each has its own native skills/commands layout (see §4.3).
 - **Skill** — reusable unit of capability. Pivot format
   `*.skill.md` (see §5); rendered per engine.
 - **Command** — slash-command invocable by the human or the agent
@@ -119,9 +119,9 @@ vaubaan-harness init <target-dir> --engines=<list>
   AGENTS.md                      ← umbrella: working rule, project map, checks, doc-skills
   CLAUDE.md                      ← imports `@AGENTS.md` (claude-code only)
   .claude/skills/<id>/SKILL.md   (claude-code)
-  .agents/skills/<id>/SKILL.md   (codex-cli — the only repo folder Codex scans)
+  .agents/skills/<id>/SKILL.md   (codex-cli, antigravity — one copy for both)
   .opencode/skills/<id>/SKILL.md (opencode, if the skill is not already exposed by another engine)
-  .<engine>/commands/<id>.md     (claude-code, opencode — no commands on the Codex side)
+  .<engine>/commands/<id>.md     (claude-code, opencode — none for codex-cli and antigravity)
   .harness-manifest.json         ← what was written, committed with the rest
 ```
 
@@ -283,15 +283,16 @@ node_modules/@vaubaan/harness/
 ├── .claude/                          # if engine=claude-code
 │   ├── skills/<id>/SKILL.md
 │   └── commands/<id>.md
-├── .agents/skills/<id>/SKILL.md      # if engine=codex-cli (also read by opencode)
+├── .agents/skills/<id>/SKILL.md      # if engine=codex-cli or antigravity (also read by opencode)
 ├── .opencode/                        # if engine=opencode
 │   ├── commands/
 │   └── skills/                       # only if no other engine exposes the skills
 └── .harness-overrides/               # optional, gitignored (see §11)
 ```
 
-The harness writes nothing under `.codex/`: Codex reads its skills from
-`.agents/skills/` and has no command files.
+The harness writes nothing under `.codex/` and nothing else under
+`.agents/`: Codex and Antigravity CLI read their skills from
+`.agents/skills/` and have no command files.
 
 ### 3.3 In the project repo (what persists vs gitignored)
 
@@ -324,13 +325,14 @@ overrides), run `update`, and commit. Decision:
 
 ### 4.1 Pivot format
 
-One `*.skill.md` (or `*.cmd.md`) source → 3 renderers → 3 native
-layouts. Renderers are pure: no I/O, no state, idempotent. Decision:
+One `*.skill.md` (or `*.cmd.md`) source → 4 renderers → 3 native
+layouts (codex-cli and antigravity share one). Renderers are pure: no I/O, no state, idempotent. Decision:
 [multi-engine-pivot-format](../decisions/multi-engine-pivot-format.md).
 
 ```
                        ┌── claude-code renderer ──► .claude/skills/<id>/SKILL.md
 *.skill.md ─► parser ──┼── codex-cli renderer  ──► .agents/skills/<id>/SKILL.md
+                       ├── antigravity renderer ─► .agents/skills/<id>/SKILL.md
                        └── opencode renderer   ──► .opencode/skills/<id>/SKILL.md
 ```
 
@@ -340,11 +342,11 @@ A skill declares the capabilities it needs in `requires:`. Which
 engine supports which capability, fully or in degraded mode, is
 declared once in the package, never in the skills:
 
-| Capability                     | claude-code | codex-cli | opencode |
-|--------------------------------|:-----------:|:---------:|:--------:|
-| Slash command                  |     ✅      |    ✅     |    ✅    |
-| Multi-step workflow (subagent) |     ✅      |    ⚠️     |    ✅    |
-| Inline code execution          |     ✅      |    ✅     |    ✅    |
+| Capability                     | claude-code | codex-cli | opencode | antigravity |
+|--------------------------------|:-----------:|:---------:|:--------:|:-----------:|
+| Slash command                  |     ✅      |    ✅     |    ✅    |     ✅      |
+| Multi-step workflow (subagent) |     ✅      |    ⚠️     |    ✅    |     ⚠️      |
+| Inline code execution          |     ✅      |    ✅     |    ✅    |     ✅      |
 
 - A required capability the engine does not support → the skill is
   **skipped** for that engine, with a warning. No fatal error.
@@ -357,12 +359,16 @@ declared once in the package, never in the skills:
 |---------------|-------------------------------------|-------------------------------|-------------|
 | claude-code   | `.claude/skills/<id>/SKILL.md`      | `.claude/commands/<id>.md`    | YAML        |
 | codex-cli     | `.agents/skills/<id>/SKILL.md`      | — (the skill is invoked by name) | YAML     |
+| antigravity   | `.agents/skills/<id>/SKILL.md`      | — (`/<skill id>`, generated by the engine) | YAML |
 | opencode      | `.opencode/skills/<id>/SKILL.md`    | `.opencode/commands/<id>.md`  | YAML        |
 
 These are the paths each engine's documentation declares it reads.
 OpenCode also reads `.claude/skills/` and `.agents/skills/`: when
 another rendered engine already exposes a skill, the `.opencode/skills/`
-copy is omitted. Decision:
+copy is omitted. Codex and Antigravity CLI read the same folder: a
+project with both gets one copy of each skill. Antigravity paths:
+[research note of 2026-12-12](../research/2026-12-12-antigravity-cli.md),
+from its documentation, the engine not run. Decision:
 [engine-native-layouts-1-0](../decisions/engine-native-layouts-1-0.md).
 
 ## 5. `*.skill.md` format
@@ -478,7 +484,8 @@ for all the named engines:
 
 - **The engine list is mandatory**, with no default and no "all"
   shortcut: one or several of `claude-code`, `codex-cli`, `opencode`,
-  comma-separated. A missing or empty value fails and lists the three.
+  `antigravity`, comma-separated. A missing or empty value fails and
+  lists them.
   Nothing is rendered for a tool the project does not use; `update`
   keeps the engines recorded in the manifest and takes no engine
   option.
@@ -490,8 +497,12 @@ for all the named engines:
   generated file by hand) and a compact list of the rendered skills with
   their slash-commands when they exist. The map and the doc-first rule
   hold a line only for an active pillar: with `docs/intents/`, a visible
-  change of behavior starts with `/harn-intent <verb + object>`, never with
-  the code (§9.1.3). One line names the inactive pillars and how to add
+  change of behavior starts with the `harn-intent-writer` skill
+  (`/harn-intent <verb + object>`), never with the code (§9.1.3). Every
+  skill the umbrella cites is named by its id, followed by its
+  slash-command when a rendered engine has one: under Codex and
+  Antigravity CLI, which have no command files, the id is what the
+  agent loads or types. One line names the inactive pillars and how to add
   one, so the agent can propose it (§9.1.2). The engines discover skills
   natively.
 - **`CLAUDE.md`** at the root if claude-code is included, reduced to
@@ -1067,11 +1078,14 @@ nowhere. Decision:
   with review wording), from pull request data the skill fetched, from
   the threads review sessions archived and, only for the sources the
   project enables in its lint configuration, from engine conversation
-  histories. It calls no network service and its output is
-  deterministic.
+  histories. The `claude-code` source also reads the working rules
+  kept in Claude Code's memory folder (its `feedback` and `project`
+  facts, never `user` or `reference` ones): a rule only one engine
+  remembers is a rule the other engines never see. It calls no network
+  service and its output is deterministic.
 - The `harn-self-improve` skill groups the events by meaning and proposes a
   lesson for each group seen at least twice and covered by no rule in
-  force; a rule in force that the patches show is not followed is
+  force, and for each remembered rule no pillar holds yet; a rule in force that the patches show is not followed is
   reported as such. Each lesson names its evidence, its domain and the
   pillar it would go to, and appears in the view.
 - Nothing is written without the human. An accepted lesson lands in a
@@ -1270,9 +1284,9 @@ where it applies.
   `tests/load-tests.md`, `tests/security-tests.md`,
   `workflow/release-workflow.md`, `workflow/incident-workflow.md`. To
   settle when a project has a concrete need.
-- **OQ — Conversation histories of Codex and OpenCode.** Where each
-  engine stores them, and whether their format is stable enough to
-  collect lessons from (§10.5).
+- **OQ — Conversation histories and memories of Codex, OpenCode and
+  Antigravity CLI.** Where each engine stores them, and whether their
+  format is stable enough to collect lessons from (§10.5).
 - **OQ — Ordered journeys.** The intents tree deliberately holds no
   sequence of steps (§9.1.3), and a profile lists pains and gains, not a
   path (§9.1.4). Should an ordered path across intents have a place?

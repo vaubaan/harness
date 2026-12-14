@@ -9,9 +9,9 @@ author: Vaubaan core
 
 ## Context
 
-The three engines read skills from different folders and none is read by
-all three: Claude Code reads `.claude/skills/`, Codex `.agents/skills/`,
-OpenCode both plus `.opencode/skills/`. Layouts guessed without checking
+The engines read skills from different folders and none is read by
+all of them: Claude Code reads `.claude/skills/`, Codex and Antigravity
+CLI `.agents/skills/`, OpenCode both plus `.opencode/skills/`. Layouts guessed without checking
 the engines' documentation were silently ignored (Codex skills in the
 wrong folder, OpenCode frontmatter in TOML).
 
@@ -19,7 +19,8 @@ wrong folder, OpenCode frontmatter in TOML).
 
 Each renderer emits only the paths and formats its engine's documentation
 says it reads (table in [spec §4.3](../spec/coding-agent-harness.md)):
-YAML frontmatter everywhere, no command files for Codex, an OpenCode skill
+YAML frontmatter everywhere, no command files for Codex or Antigravity
+CLI, one `.agents/skills/` copy shared by both, an OpenCode skill
 copy only when no other rendered engine exposes the skill, and `CLAUDE.md`
 reduced to the `@AGENTS.md` import. Nothing else is rendered.
 

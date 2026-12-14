@@ -336,6 +336,41 @@ function fromClaudeCode(root: string, home: string): PatchEvent[] {
   return events;
 }
 
+/**
+ * Claude Code's memory folder holds one fact per Markdown file, under a
+ * frontmatter (`description`, `metadata.type`). A `feedback` or `project` fact is a
+ * working rule no other engine reads: one event per file, the rule moves to a
+ * pillar. `user` and `reference` facts are personal or pointers: never read.
+ */
+const PRIVATE_MEMORY_TYPES = /^\s*type:\s*(user|reference)\s*$/m;
+
+function fromClaudeMemory(root: string, home: string): PatchEvent[] {
+  const dir = join(claudeProjectDir(root, home), "memory");
+  if (!existsSync(dir)) return [];
+  const events: PatchEvent[] = [];
+  for (const file of readdirSync(dir)
+    .filter((f) => f.endsWith(".md") && f !== "MEMORY.md")
+    .sort()) {
+    const text = readFileSync(join(dir, file), "utf8");
+    const fm = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(text);
+    if (fm?.[1] && PRIVATE_MEMORY_TYPES.test(fm[1])) continue;
+    const description = fm?.[1] ? /^description:\s*(.+)$/m.exec(fm[1])?.[1] : undefined;
+    const quote = quoteOf(description ?? text.slice(fm?.[0].length ?? 0));
+    if (!quote) continue;
+    const ref = `memory/${file}`;
+    events.push({
+      id: eventId("claude-code", ref, quote),
+      source: "claude-code",
+      signal: "rule kept in the engine's private memory",
+      date: "",
+      ref,
+      files: [],
+      quote,
+    });
+  }
+  return events;
+}
+
 // ------------------------------------------------------------------ entry
 
 export function collectLessonEvents(root: string, opts: CollectOptions = {}): CollectResult {
@@ -360,7 +395,9 @@ export function collectLessonEvents(root: string, opts: CollectOptions = {}): Co
   if (allowed.includes("git")) events.push(...fromGit(root, opts.maxCommits ?? 400));
   if (allowed.includes("pull-requests")) events.push(...fromPullRequests(root, warnings));
   if (allowed.includes("review-threads")) events.push(...fromReviewThreads(root));
-  if (allowed.includes("claude-code")) events.push(...fromClaudeCode(root, home));
+  if (allowed.includes("claude-code")) {
+    events.push(...fromClaudeCode(root, home), ...fromClaudeMemory(root, home));
+  }
   events.sort((a, b) =>
     a.date !== b.date ? (a.date < b.date ? -1 : 1) : a.id < b.id ? -1 : a.id > b.id ? 1 : 0,
   );

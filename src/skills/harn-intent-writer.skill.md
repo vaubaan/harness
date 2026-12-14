@@ -9,7 +9,6 @@ description: |
   is written. Also writes the user profiles under `docs/profiles/` (who
   the project serves, their pains and gains) and names, on an intent,
   the profile it serves and the pain it relieves.
-engines: [claude-code, codex-cli, opencode]
 requires: [multi-step]
 pillars: [intents, profiles]
 tags: [intents, doc, writer]

@@ -66,7 +66,9 @@ describe("add <pillar>", () => {
         "AGENTS.md",
       ]),
     );
-    expect(read("AGENTS.md")).toContain("→ an ADR (`/harn-decision`)");
+    expect(read("AGENTS.md")).toContain(
+      "→ an ADR (`harn-decision-record-writer`, `/harn-decision`)",
+    );
     expect(readManifest(root)?.files).toContain(
       ".claude/skills/harn-decision-record-writer/SKILL.md",
     );

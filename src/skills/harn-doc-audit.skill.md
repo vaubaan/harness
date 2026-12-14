@@ -6,7 +6,6 @@ description: |
   decisions without an ADR, stale handbooks, and divergences between
   pillars. Output = structured Markdown report placed in
   `.vaubaan/reports/doc-audit.md` (creates the folder if missing).
-engines: [claude-code, codex-cli, opencode]
 requires: [multi-step]
 tags: [audit, doc]
 ---

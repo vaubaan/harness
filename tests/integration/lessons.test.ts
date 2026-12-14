@@ -138,6 +138,30 @@ describe("lessons collect", () => {
     expect(talk[1]?.quote).toBe("non, pas comme ça : token ‹masked›");
   });
 
+  it("reads the working rules of Claude Code's memory, never its personal facts, once enabled", () => {
+    const memory = join(claudeProjectDir(repo, home).slice(home.length + 1), "memory");
+    const fact = (type: string, description: string) =>
+      `---\nname: x\ndescription: ${description}\nmetadata:\n  type: ${type}\n---\n\nbody\n`;
+    write(join(memory, "MEMORY.md"), "- [Rule](merge.md) — index\n", home);
+    write(join(memory, "merge.md"), fact("feedback", "Merge without a PR"), home);
+    write(join(memory, "signed.md"), fact("project", "Sign every commit with -s"), home);
+    write(join(memory, "me.md"), fact("user", "The operator is a data engineer"), home);
+    write(join(memory, "dash.md"), fact("reference", "Dashboard URL"), home);
+
+    expect(
+      collectLessonEvents(repo, { home }).events.some((e) => e.ref.startsWith("memory/")),
+    ).toBe(false);
+    write(".harnessrc.json", JSON.stringify({ lessons: { sources: ["claude-code"] } }));
+    const kept = collectLessonEvents(repo, { home }).events.filter((e) =>
+      e.ref.startsWith("memory/"),
+    );
+    expect(kept.map((e) => [e.ref, e.quote]).sort()).toEqual([
+      ["memory/merge.md", "Merge without a PR"],
+      ["memory/signed.md", "Sign every commit with -s"],
+    ]);
+    expect(kept[0]?.signal).toBe("rule kept in the engine's private memory");
+  });
+
   it("is deterministic for the same inputs", () => {
     const a = readFileSync(collectLessonEvents(repo, { home }).path, "utf8");
     const b = readFileSync(collectLessonEvents(repo, { home }).path, "utf8");

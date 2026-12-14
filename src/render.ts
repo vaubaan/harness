@@ -132,7 +132,10 @@ export function render(input: RenderInput): RenderOutput {
       warnings.push(...result.warnings);
       if (result.files.length > 0) {
         const alreadyVisible = engine === "opencode" && exposedSkills.has(skill.meta.id);
-        if (!alreadyVisible) files.push(...result.files);
+        // Codex and Antigravity CLI share `.agents/skills/`: one copy serves both.
+        if (!alreadyVisible) {
+          files.push(...result.files.filter((f) => !files.some((g) => g.path === f.path)));
+        }
         renderedSkillIds.add(skill.meta.id);
         exposedSkills.set(skill.meta.id, skill);
       }

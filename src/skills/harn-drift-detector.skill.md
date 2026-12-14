@@ -5,7 +5,6 @@ description: |
   `tracks: [...]`, checks that the doc still reflects the current
   state of the tracked code. Reports the semantic drift that linters
   cannot see (linters count commits, you read the content).
-engines: [claude-code, codex-cli, opencode]
 requires: [multi-step]
 pillars: [handbook, tests, workflow, intents]
 tags: [drift, doc, audit]

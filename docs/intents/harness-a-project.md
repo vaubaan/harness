@@ -3,7 +3,7 @@ title: Harness a project
 status: implemented
 actors: [maintainer]
 spec: ../spec/coding-agent-harness.md
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-12
 ---
 
 # Harness a project
@@ -62,11 +62,27 @@ requires: manifest, generated-file
 creates: preserved-file
 anchors: src/cli/managed-paths.ts, src/cli/update-manifest.ts, tests/integration/init-safe.test.ts
 
+## Work with every engine the team runs
+
 ### Change the engines
 
 requires: manifest
 creates: generated-file
 anchors: src/cli/init.ts, tests/integration/init.test.ts
+
+### Render the harness for Antigravity CLI
+
+requires: manifest
+creates: generated-file
+anchors: src/renderers/antigravity.ts, src/renderers/agents-skills.ts, src/render.ts, src/render.test.ts, tests/integration/init.test.ts
+spec: ../spec/coding-agent-harness.md#43-native-engine-layouts-reference
+
+### Find the skill behind a command alias
+
+requires: manifest
+creates: generated-file
+anchors: src/renderers/common.ts, src/skills/harn-guide.skill.md, src/render.test.ts
+spec: ../spec/coding-agent-harness.md#8-composition-umbrella--skills--commands
 
 ## Try a skill before proposing it upstream
 

@@ -18,9 +18,9 @@
 npx -y @vaubaan/harness init . --engines=claude-code
 ```
 
-A few Markdown files hold what the code cannot say and point to the code and configs for everything else. The harness renders them into the native layout of Claude Code, Codex or OpenCode, and lints them so context and code never drift apart.
+A few Markdown files hold what the code cannot say and point to the code and configs for everything else. The harness renders them into the native layout of Claude Code, Codex, OpenCode or Antigravity CLI, and lints them so context and code never drift apart.
 
-- **One context, every engine.** Thirteen skills: one per pillar, an audit, a drift detector, a review canvas, a self-improvement loop, and two about the harness itself. Written once for Claude Code, Codex and OpenCode.
+- **One context, every engine.** Thirteen skills: one per pillar, an audit, a drift detector, a review canvas, a self-improvement loop, and two about the harness itself. Written once for Claude Code, Codex, OpenCode and Antigravity CLI.
 - **As much context as the project needs, no more.** A project that starts needs a README. Every other pillar is added the day it helps, with one command, and costs nothing until then: no check, no skill, no line of context.
 - **Pointers that stay true.** Handbooks, test plans and intents declare the files they describe. When that code moves and the doc does not, the linter says so.
 - **Checks with zero tokens.** Twenty-one mechanical linters run in CI and in your pre-commit hook. No engine hook, no injected turn, no loop. The agent sees a failed command and fixes it.
@@ -97,7 +97,7 @@ acme-billing/
 │   ├── skills/
 │   └── commands/
 ├── .agents/
-│   └── skills/                    # rendered: for Codex
+│   └── skills/                    # rendered: for Codex and Antigravity CLI
 ├── .opencode/                     # rendered: for OpenCode
 │   ├── skills/
 │   └── commands/
@@ -263,7 +263,7 @@ Requires Node.js 20 or later. Pick the engines you actually use.
 
 ```bash
 npx -y @vaubaan/harness init . --engines=claude-code
-# or: --engines=claude-code,codex-cli,opencode
+# or: --engines=claude-code,codex-cli,opencode,antigravity
 ```
 
 <p align="center">
@@ -280,7 +280,7 @@ This writes, for each engine:
 AGENTS.md                 # how to work in this project (all engines)
 CLAUDE.md                 # imports AGENTS.md (Claude Code)
 .claude/                  # skills, commands (Claude Code)
-.agents/skills/           # skills (Codex)
+.agents/skills/           # skills (Codex, Antigravity CLI)
 .opencode/                # skills, commands (OpenCode)
 .harness-manifest.json    # what was written, for update/uninstall
 ```
@@ -462,7 +462,7 @@ npx @vaubaan/harness uninstall .
 </p>
 
 1. **Your docs are the context.** A small, fixed layout under `docs/`. Every file has a template and a writer skill, so you rarely start from a blank page.
-2. **One pivot format, rendered per engine.** Skills and commands land where Claude Code, Codex and OpenCode look for them. `AGENTS.md` is the shared entry point; `CLAUDE.md` just imports it.
+2. **One pivot format, rendered per engine.** Skills and commands land where Claude Code, Codex, OpenCode and Antigravity CLI look for them. `AGENTS.md` is the shared entry point; `CLAUDE.md` just imports it.
 3. **Linters keep context and code in sync.** They run before each commit and on every pull request. The semantic part, contradictions, stale prose, missing pieces, is a skill the agent runs: `/harn-doc-audit`.
 
 In database terms:
@@ -880,11 +880,12 @@ Warning sign: if finishing requires touching a generated file, disabling a linte
 
 ### Engines
 
-|                | Claude Code               | Codex                  | OpenCode         |
-| -------------- | ------------------------- | ---------------------- | ---------------- |
-| Entry point    | `CLAUDE.md` → `AGENTS.md` | `AGENTS.md`            | `AGENTS.md`      |
-| Skills         | `.claude/skills/`         | `.agents/skills/`      | reuses the above |
-| Slash commands | ✓                         | invoke skills by name  | ✓                |
+|                | Claude Code               | Codex                  | OpenCode         | Antigravity CLI         |
+| -------------- | ------------------------- | ---------------------- | ---------------- | ----------------------- |
+| `--engines=`   | `claude-code`             | `codex-cli`            | `opencode`       | `antigravity`           |
+| Entry point    | `CLAUDE.md` → `AGENTS.md` | `AGENTS.md`            | `AGENTS.md`      | `AGENTS.md`             |
+| Skills         | `.claude/skills/`         | `.agents/skills/`      | reuses the above | `.agents/skills/` (shared with Codex) |
+| Slash commands | ✓                         | invoke skills by name  | ✓                | `/<skill id>`           |
 
 You name your engines; nothing is rendered for a tool you don't use. Add one later with `init . --engines=...` again.
 

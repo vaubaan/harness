@@ -4,7 +4,6 @@ description: |
   Maintains `README.md` at the repo root. Syncs the links to the other
   doc pillars, checks that pitch + quick start stay up to date with
   the code (package.json scripts, CLI commands).
-engines: [claude-code, codex-cli, opencode]
 requires: [multi-step]
 tags: [readme, doc, writer]
 ---

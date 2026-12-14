@@ -4,7 +4,7 @@ tracks:
   - tsup.config.ts
   - src/cli/index.ts
   - package.json
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-12
 ---
 
 # E2E test plan
@@ -15,7 +15,7 @@ last_reviewed: 2026-11-21
   published package through `npx`), in a project that simulates a
   harnessed one: the external contract of
   [spec §13.1](../spec/coding-agent-harness.md#131-for-the-harnessed-project).
-- The engines themselves (Claude Code, Codex, OpenCode) discovering the
+- The engines themselves (Claude Code, Codex, OpenCode, Antigravity CLI) discovering the
   rendered skills and commands.
 - Internal functions are [integration](./integration-tests.md).
 
@@ -44,6 +44,11 @@ last_reviewed: 2026-11-21
 - ⚠️ **Engines loading a 2.x render** (spec §4.3) — the last discovery
   checks were made on a 1.x render; to redo on each engine before a
   release that changes the layouts.
+- ⚠️ **Antigravity CLI never run on a render** (spec §4.3) — its paths
+  come from its documentation and one project's field report
+  ([note](../research/2026-12-12-antigravity-cli.md)); `/skills` and a
+  `/<skill id>` call on a rendered project are still to check. Priority:
+  high, before announcing the engine as verified.
 - ⚠️ **The view in real browsers** (spec §10.4) — checked by hand in
   headless Chromium (map, focus, light and dark, 400 px wide) with
   screenshots; no automated screenshot test, Firefox and Safari not

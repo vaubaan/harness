@@ -5,7 +5,6 @@ description: |
   decision that passes the admission test below. Everything else goes to
   the spec, the handbook, the test plans or the workflow. ADRs are short:
   one decision, four sections, about 40 lines.
-engines: [claude-code, codex-cli, opencode]
 requires: [multi-step]
 pillars: [decisions]
 tags: [decisions, doc, writer, adr]

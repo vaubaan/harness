@@ -5,7 +5,6 @@ description: |
   `docs/tests/e2e-tests.md` (scope, stack, conventions, known gaps).
   Never lists the covered scenarios: the test code is their source of
   truth. Maintains the `tracks: [...]` frontmatter for drift detection.
-engines: [claude-code, codex-cli, opencode]
 requires: [multi-step]
 pillars: [tests]
 tags: [tests, doc, writer]

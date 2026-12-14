@@ -995,7 +995,7 @@ function skillsView(ix: Index): string {
     });
     return `<tr><td>${nodeRef(ix, s.id)}</td><td class="mono">${esc(cmd || "—")}</td><td>${esc(arr(s.attrs.tags).join(", "))}</td><td class="${suggestedBy ? "" : "warn"}">${suggestedBy ? `${suggestedBy} linter${suggestedBy > 1 ? "s" : ""}` : "none"}</td>${cells.join("")}<td class="num">${num(s.attrs.lines) ?? 0}</td></tr>`;
   });
-  return `<section class="view" id="view-skills" data-title="Skills"><h2>Skills</h2><p class="k">What the agent can load, where it comes from, where it is rendered. Lines hint at the context a skill costs when loaded.</p><div class="layers">${layers.join("")}${disabled ? `<span class="ly">Disabled · ${disabled}</span>` : ""}</div><div class="tbl"><table><thead><tr><th>Skill</th><th>Command</th><th>Tags</th><th>Suggested by</th><th>Claude Code</th><th>Codex</th><th>OpenCode</th><th>Lines</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></section>`;
+  return `<section class="view" id="view-skills" data-title="Skills"><h2>Skills</h2><p class="k">What the agent can load, where it comes from, where it is rendered. Lines hint at the context a skill costs when loaded.</p><div class="layers">${layers.join("")}${disabled ? `<span class="ly">Disabled · ${disabled}</span>` : ""}</div><div class="tbl"><table><thead><tr><th>Skill</th><th>Command</th><th>Tags</th><th>Suggested by</th><th>Claude Code</th><th>Codex · Antigravity</th><th>OpenCode</th><th>Lines</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></section>`;
 }
 
 function lessonsView(ix: Index): string {

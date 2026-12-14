@@ -7,7 +7,6 @@ description: |
   (kept in this skill, one entry per release). Use it when the human
   asks to update or upgrade the harness, or when `lint:generated-fresh`
   fails after the package version changed.
-engines: [claude-code, codex-cli, opencode]
 tags: [harness, upgrade]
 ---
 
