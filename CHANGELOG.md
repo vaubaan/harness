@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [3.1.0] — 2026-12-17
+
 ### Added
 - **Antigravity CLI engine** (`--engines=antigravity`): `AGENTS.md` and `.agents/skills/`, the folder Codex reads too; with both engines each skill is rendered once, and dropping `codex-cli` no longer drops the skills an Antigravity agent reads. Paths checked against Antigravity's documentation, the engine not run: [research note](docs/research/2026-12-12-antigravity-cli.md). No `.agents/rules/` and no `.agents/hooks.json`, for the reasons the note gives.
 - `lessons collect`: the opt-in `claude-code` source also reads the working rules kept in Claude Code's memory folder (`feedback` and `project` facts, never `user` or `reference`); `/harn-improve` proposes to move each one into the pillar every engine reads.
