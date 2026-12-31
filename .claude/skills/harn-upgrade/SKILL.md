@@ -82,6 +82,18 @@ which is why step 3 comes before step 5.
 One entry per release that asks something of a project, newest first.
 "Nothing to do" means `update .` is the whole migration.
 
+### 3.1
+
+Nothing to do: `update .` rewrites `AGENTS.md`, whose doc-first rules
+now name each skill by its id before its command.
+
+- **Antigravity CLI** is an engine: to add it, re-run
+  `init . --engines=<your engines>,antigravity`. It shares
+  `.agents/skills/` with Codex.
+- **A project skill or override that lists `engines:`** is not rendered
+  for `antigravity` until the list names it; drop the field to render it
+  for every engine, as the shipped skills now do.
+
 ### 3.0.1
 
 Nothing to do. `lint:intent-graph` ignores `deprecated` intents: their
