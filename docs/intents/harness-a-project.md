@@ -62,6 +62,17 @@ requires: manifest, generated-file
 creates: preserved-file
 anchors: src/cli/managed-paths.ts, src/cli/update-manifest.ts, tests/integration/init-safe.test.ts
 
+### Move a project to the new names
+
+status: proposed
+requires: manifest, generated-file
+creates: manifest, generated-file
+acceptance:
+- After the upgrade, the project holds `.ctx/` with its manifest, its overrides and its reports, and no `.harness-manifest.json`, `.harness-overrides/` or `.vaubaan/`.
+- Every rendered skill and command id starts with `ctx-`, and none starts with `harn-`.
+- `--engines`, a `harn-` id in an override and the `vaubaan-harness` command still work, each with a warning that names its replacement.
+- `lint` passes right after the upgrade with no manual edit.
+
 ## Work with every engine the team runs
 
 ### Change the engines

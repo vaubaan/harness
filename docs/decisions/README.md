@@ -22,6 +22,7 @@ Rejected alternatives), validated by `lint:decision-schema`
 
 ## Decisions in force
 
+- [The package is named `@vaubaan/context`, and a harness is what runs it](./package-name-context.md) — from the next major version: CLI `vaubaan-context`, ids in `ctx-`, everything local under `.ctx/`, "harness" for what we called engines; all names move together, `ctx-upgrade` migrates (unreleased).
 - [Every shipped skill and command carries the harn- prefix](./harn-prefix.md) — `/harn-intent`, `harn-spec-writer`; no collision with a project's or a user's own; `update` warns on an old id (unreleased).
 - [A pillar is active when its folder exists, and only the README is required](./pillars-on-demand.md) — core = README + spec; every other pillar is activated by `add <pillar>`, with its linters, skill and command; `harn-guide` proposes, `harn-upgrade` migrates (unreleased).
 - [An optional profiles pillar says who the project serves, their pains and gains](./profiles-pillar.md) — `docs/profiles/`, one file per user profile; intents name profiles as actors and the pains they relieve; the fit is a generated index (unreleased).
@@ -39,7 +40,3 @@ Rejected alternatives), validated by `lint:decision-schema`
 - [One pivot source per skill, one pure renderer per engine](./multi-engine-pivot-format.md) — a single `*.skill.md` / `*.cmd.md` source, no templating.
 - [TypeScript on Node, ESM only](./typescript-node-stack.md) — strict TypeScript, Node ≥20, ESM, distributed through npm.
 - [Mechanical linters gate, the `harn-doc-audit` skill judges](./linters-mechanical-vs-skills.md) — every mechanizable check is a CI linter; the skill keeps judgment.
-
-## Proposed
-
-- [The package is named `@vaubaan/context`, not a harness](./package-name-context.md) — "harness" names what we called engines (Claude Code, Codex, OpenCode, Antigravity CLI), `--engines` becomes `--harnesses`; the rename and every derived name (CLI, `harn-` prefix, manifest) move together in the next major version, and this replaces the npmjs decision on that day.

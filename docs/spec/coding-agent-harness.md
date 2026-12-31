@@ -95,6 +95,22 @@ The harness reasons with these words:
 - **Lesson** — a rule proposed from the patches that reviews keep
   asking for, with its evidence. Accepted, it becomes a line in a
   project pillar (see §10.5).
+- **Pack** — the pillars the package ships for one kind of work
+  (software development, research): for each pillar, its folder, its
+  form contract, its linters, its writer skill and its starter files.
+  Today's ten pillars are the `software` pack. A project declares no
+  pack: a pillar is active when its folder exists, whichever pack it
+  comes from. Packs ship in the package only. Planned for the next
+  major version
+  ([package-name-context](../decisions/package-name-context.md)).
+- **Kernel** — what every pack shares and no pack redefines: the
+  parsers, the pointers (`tracks:`, `anchors:`) and their drift check,
+  the renderers, the view. The kernel knows no pillar by name. Planned
+  with the packs.
+- **Journal** — a pillar whose files are dated entries that are added
+  and never rewritten; a later entry may supersede an earlier one. The
+  other pillars hold the current state only. A form contract, checked
+  only in a project that added such a pillar. Planned with the packs.
 
 ### 0.1 Position
 
