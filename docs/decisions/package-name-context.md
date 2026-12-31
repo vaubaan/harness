@@ -33,11 +33,12 @@ replaces both on that day.
 
 - No new doc, skill or message calls the package or its output a harness.
 - No name the package ships says "code" or "coding": it carries no trade.
-- All the names move in one major version, never one alone, and
-  `ctx-upgrade` migrates a project: `--engines` to `--harnesses`,
-  `harn-` to `ctx-`, `.harness-manifest.json`, `.harness-overrides/` and
-  `.vaubaan/` into `.ctx/`. The old names are accepted with a warning for
-  one major version.
+- All the names move in one major version, never one alone: `--engines`
+  to `--harnesses`, `harn-` to `ctx-`, `.harness-manifest.json`,
+  `.harness-overrides/` and `.vaubaan/` into `.ctx/`.
+- The package ships no migration script and no alias for an old name.
+  The upgrade skill carries a note that lists each old name with its new
+  one, and the project's agent does the move.
 - `@vaubaan/harness` is deprecated with a pointer to the new name and is
   never reused.
 
