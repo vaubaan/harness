@@ -39,3 +39,7 @@ Rejected alternatives), validated by `lint:decision-schema`
 - [One pivot source per skill, one pure renderer per engine](./multi-engine-pivot-format.md) — a single `*.skill.md` / `*.cmd.md` source, no templating.
 - [TypeScript on Node, ESM only](./typescript-node-stack.md) — strict TypeScript, Node ≥20, ESM, distributed through npm.
 - [Mechanical linters gate, the `harn-doc-audit` skill judges](./linters-mechanical-vs-skills.md) — every mechanizable check is a CI linter; the skill keeps judgment.
+
+## Proposed
+
+- [The package is named `@vaubaan/context`, not a harness](./package-name-context.md) — "harness" names what we called engines (Claude Code, Codex, OpenCode, Antigravity CLI), `--engines` becomes `--harnesses`; the rename and every derived name (CLI, `harn-` prefix, manifest) move together in the next major version, and this replaces the npmjs decision on that day.
