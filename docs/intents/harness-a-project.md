@@ -62,6 +62,16 @@ requires: manifest, generated-file
 creates: preserved-file
 anchors: src/cli/managed-paths.ts, src/cli/update-manifest.ts, tests/integration/init-safe.test.ts
 
+### Move a project to the new names
+
+status: proposed
+requires: manifest, generated-file
+creates: manifest, generated-file
+acceptance:
+- The upgrade skill holds a note for this version that lists each old name with its new one: the package, the CLI, `--engines` and the `engines:` field of a skill, the `harn-` skill ids and commands, the manifest, the overrides folder, `.vaubaan/`.
+- The package ships no migration script and accepts no old name: the project's agent does the move from the note.
+- On a fixture of the previous major, an agent that follows the note ends with `.ctx/`, ids in `ctx-`, no old path left, and a `lint` that passes.
+
 ## Work with every engine the team runs
 
 ### Change the engines
