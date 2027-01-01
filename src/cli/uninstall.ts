@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync, rmdirSync, unlinkSync } from "no
 import { dirname, join, relative, resolve } from "node:path";
 import { RELEASED_PATHS, assertManagedPaths } from "./managed-paths.js";
 import { MANIFEST_FILENAME, hashContent, manifestPath, readManifest } from "./manifest.js";
+import { removeMergeDriverIfAny } from "./merge-driver.js";
 
 export interface UninstallArgs {
   targetDir: string;
@@ -11,6 +12,8 @@ export interface UninstallResult {
   filesRemoved: string[];
   dirsPruned: string[];
   warnings: string[];
+  /** The optional merge driver was registered in this clone and is gone too. */
+  mergeDriverRemoved?: boolean;
 }
 
 export function uninstallCommand(args: UninstallArgs): UninstallResult {
@@ -42,7 +45,13 @@ export function uninstallCommand(args: UninstallArgs): UninstallResult {
   for (const rel of missing) warnings.push(`file in manifest is already missing: ${rel}`);
 
   unlinkSync(manifestPath(root));
-  return { filesRemoved, dirsPruned, warnings };
+  const mergeDriverRemoved = removeMergeDriverIfAny(root);
+  return {
+    filesRemoved,
+    dirsPruned,
+    warnings,
+    ...(mergeDriverRemoved ? { mergeDriverRemoved } : {}),
+  };
 }
 
 export function removeRenderedFiles(

@@ -83,6 +83,17 @@ const MANAGED_DIRECTORIES = [
   ".opencode/plugins/",
 ];
 
+/**
+ * Every location the harness may generate a file in, as git attribute
+ * patterns rooted at the repository (docs/decisions/merge-driver-local-opt-in.md).
+ */
+export function managedPatterns(): string[] {
+  return [
+    ...[...MANAGED_FILES].map((path) => `/${path}`),
+    ...MANAGED_DIRECTORIES.map((dir) => `/${dir}**`),
+  ];
+}
+
 function canonicalTargetRoot(root: string): string {
   let ancestor = resolve(root);
   const missing: string[] = [];

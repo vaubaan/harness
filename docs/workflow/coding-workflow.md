@@ -5,7 +5,7 @@ tracks:
   - .github/workflows/ci.yml
   - .github/workflows/publish.yml
   - .husky/pre-commit
-last_reviewed: 2026-11-21
+last_reviewed: 2027-01-01
 ---
 
 # Coding workflow — @vaubaan/harness
@@ -73,6 +73,10 @@ pushing a `v<semver>` tag that publishes to npmjs.
   them (`git worktree list`, `git branch -a`) and keep out of the files
   another one is rewriting; merge `main` into a trial copy of the other
   branch before opening the PR.
+- Optional, per clone: `node dist/cli/index.js merge-driver --command
+  "node dist/cli/index.js"` lets a rebase pass over the generated files
+  instead of stopping on `.harness-manifest.json`
+  ([handbook](../handbook/merge-driver.md)). Run `update .` afterwards.
 - No `staging` branch; one is added only if a separate release train
   appears.
 

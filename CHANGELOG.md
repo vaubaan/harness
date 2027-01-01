@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- `merge-driver [dir]`, optional: registers a git merge driver for the generated files in the clone's local git configuration, so two branches that each re-rendered (two agents in two worktrees that each added an intent) merge or rebase without a conflict on `.harness-manifest.json` or `docs/intents/README.md`. The manifest is merged entry by entry and the intents index file by file; another generated file that does not merge cleanly keeps the current side, and `lint:generated-fresh` asks for an `update`. Nothing is committed, a clone that did not run it is unchanged, `--remove` and `uninstall` take it out. Platform-side merges do not run it. Decision: [merge-driver-local-opt-in](docs/decisions/merge-driver-local-opt-in.md).
+
 ## [3.1.0] — 2026-12-17
 
 ### Added

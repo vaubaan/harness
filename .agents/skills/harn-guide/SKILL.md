@@ -105,6 +105,7 @@ names next to it, by its id.
 | "Reviews keep asking for the same thing", "learn from our reviews" | `/harn-improve`: collect the patch events, propose one rule per recurring patch with its evidence; write only the accepted ones. | Write a rule from one occurrence. Enable conversation histories without the human. |
 | "Document this" | Pick the pillar by nature: a rule → spec; a why → ADR; where and how, traps → handbook; test scope → test plan; team procedure → workflow; what the user wants → intent; who the user is → profile. | Write into `AGENTS.md`. Create `docs/notes.md`. Paraphrase the code. |
 | "Change AGENTS.md / CLAUDE.md" | They are rendered. Change the source in `docs/` or `docs/skills/`, then `update .`. | Edit the file. |
+| "My rebase stops on the manifest", "two branches conflict on a generated file" | Keep either side of the generated file, run `npx @vaubaan/harness update .`, continue. Mention the optional `npx @vaubaan/harness merge-driver`: it lets git merge these files itself, in this clone only, nothing to commit. | Resolve a generated file by hand. Register the merge driver unasked. |
 | "The lint fails" | The message names the file and the skill. Fix the cause; for drift, reread the code and update the doc, not only the date. | Disable the linter. Touch `last_reviewed` without rereading. |
 | "Update the harness" | The `harn-upgrade` skill (`/harn-upgrade`). | Bump the package and stop there. |
 

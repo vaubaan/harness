@@ -4,7 +4,7 @@ tracks:
   - vitest.config.ts
   - tests/integration/**/*.ts
   - tests/fixtures/legacy-0.9/manifest.json
-last_reviewed: 2026-12-12
+last_reviewed: 2027-01-01
 ---
 
 # Integration test plan
@@ -34,6 +34,9 @@ last_reviewed: 2026-12-12
   `dist/`: the suite does not need a build.
 - Each test works in its own `mkdtempSync` directory, removed in
   `afterEach`; nothing is written in the repository.
+- The merge driver tests let git run the CLI as a command: from the
+  sources through `vite-node`, which ships with Vitest, still without a
+  build.
 - `tests/fixtures/acme-billing/` is the README's example project, copied
   into a temporary git repository by the view and review tests. Its
   `gitignore.txt` becomes `.gitignore` there (a real `.gitignore` would

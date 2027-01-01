@@ -224,8 +224,11 @@ The **harness** is the subsystem that:
   `.opencode/opencode.json`: those are the project's. An engine's
   conversation history is read, never written, and only to collect
   lessons when the project enables that source (§10.5).
-- **No merge.** The harness never merges its content into a file it
-  does not own (see §13.1).
+- **No merge into a project file.** The harness never merges its
+  content into a file the project commits and the harness does not own
+  (see §13.1). Merging two versions of a file it generated is another
+  matter: an optional merge driver does it, registered in the clone's
+  local git configuration on request (§13.1).
 - **No code-quality judgment.** No skill audits code; a project that
   wants one keeps it in `docs/skills/`.
 
@@ -1241,6 +1244,28 @@ otherwise.
 
 **Lint**: `vaubaan-harness lint` (§10.2), wired into the project's CI
 and pre-commit hook.
+
+**Merging two branches** (optional): `vaubaan-harness merge-driver
+[target-dir]` registers a merge driver for the generated paths in the
+clone's local git configuration; `--remove` takes it out, and so does
+`uninstall`. Nothing is committed, and a clone that did not run it
+behaves as before. With it, git hands the harness every generated file
+that two branches both changed, and the harness merges it from its
+three versions, without rendering:
+
+- the manifest entry by entry; the fingerprint of a file both branches
+  changed is dropped, and the next `update` writes it back;
+- the intents index file by file, so two branches that each added an
+  intent merge into the index the render produces;
+- any other generated file as text, and when that does not merge
+  cleanly the current side is kept, never conflict markers:
+  `lint:generated-fresh` then asks for an `update`.
+
+A file the manifest does not list is merged as git would. A platform
+that merges pull requests on its side does not run the driver: rebase
+locally. It is a tool, named in `harn-guide`; no rule asks for it.
+Decision:
+[merge-driver-local-opt-in](../decisions/merge-driver-local-opt-in.md).
 
 **Bootstrapping the doc of an existing project** is not a CLI: the
 agent, following the doc-first rule of `AGENTS.md` and the
