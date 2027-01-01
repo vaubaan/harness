@@ -901,6 +901,7 @@ You name your engines; nothing is rendered for a tool you don't use. Add one lat
 | `view [dir]`                          | Write the context graph (`.vaubaan/graph.json`) and its offline canvas (`.vaubaan/view/index.html`). |
 | `review start \| next \| reply \| keep \| discard` | A review session: the canvas served locally and live, comments handed to the agent; `discard` restores `docs/` as it was. |
 | `lessons collect [dir]`               | Extract the patch events `/harn-improve` turns into rules (`.vaubaan/lessons/events.json`).        |
+| `merge-driver [dir]`                  | Optional. Let git merge the generated files of two branches without a conflict, in this clone only; `--remove` undoes it. |
 | `check <dir>`                         | Quick layout check: the README and `.gitignore`.                                             |
 | `render --engines=<list> --out <dir>` | Preview the render somewhere harmless.                                                       |
 

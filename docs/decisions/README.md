@@ -22,6 +22,7 @@ Rejected alternatives), validated by `lint:decision-schema`
 
 ## Decisions in force
 
+- [Generated files are merged by an opt-in driver in the clone's local git configuration](./merge-driver-local-opt-in.md) — `merge-driver` registers it on request, nothing committed; merges from three versions, never renders, never leaves markers in a generated file (unreleased).
 - [The package is named `@vaubaan/context`, and a harness is what runs it](./package-name-context.md) — from the next major version: CLI `vaubaan-context`, ids in `ctx-`, everything local under `.ctx/`, "harness" for what we called engines; all names move together; no migration script, a note in the upgrade skill and the project's agent does the move (unreleased).
 - [Every shipped skill and command carries the harn- prefix](./harn-prefix.md) — `/harn-intent`, `harn-spec-writer`; no collision with a project's or a user's own; `update` warns on an old id (unreleased).
 - [A pillar is active when its folder exists, and only the README is required](./pillars-on-demand.md) — core = README + spec; every other pillar is activated by `add <pillar>`, with its linters, skill and command; `harn-guide` proposes, `harn-upgrade` migrates (unreleased).

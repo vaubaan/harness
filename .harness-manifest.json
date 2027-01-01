@@ -6,7 +6,7 @@
     "codex-cli",
     "opencode"
   ],
-  "renderedAt": "2027-01-01T22:11:55.571Z",
+  "renderedAt": "2027-01-01T22:21:41.111Z",
   "files": [
     ".agents/skills/harn-canvas-review/SKILL.md",
     ".agents/skills/harn-decision-record-writer/SKILL.md",
@@ -67,7 +67,7 @@
     ".claude/skills/harn-decision-record-writer/SKILL.md": "4e157ca5db39d8b87df14ebe1c4e025e3fcdd887736d648d9874a92d09f640a5",
     ".claude/skills/harn-doc-audit/SKILL.md": "5becb9e568e5c6f82c7f860ddebe3ebba7d37e2e4f280fe44d2cb9dfe1b11688",
     ".claude/skills/harn-drift-detector/SKILL.md": "2b76589125e76d5dc3959fbba6f98b7c18b51d163216c6e4ce34cc477c2a6bf5",
-    ".claude/skills/harn-guide/SKILL.md": "2e96f996a86726d6fe2d2b254fb83102c398f135e74571563b8c3518c4a69983",
+    ".claude/skills/harn-guide/SKILL.md": "9c0de0ea39aec92ace05f80ec9deb19aba099b9f488273cc4ba51af8e61235f0",
     ".claude/skills/harn-handbook-writer/SKILL.md": "dc998e457e92f883cfc854fb45543df770be5f0fcbf088e50faf5b81e1e2bfca",
     ".claude/skills/harn-intent-writer/SKILL.md": "f7e22cc773a0c1ef16b2871af94f0d59eef6dcf3f9c846e71d46ec34ccb1b3b1",
     ".claude/skills/harn-readme-writer/SKILL.md": "adbc8a622d44f0c2b411c45bb3b31f108ec6a4f9378fd86fd5c84d337774f21c",
@@ -92,7 +92,7 @@
     ".agents/skills/harn-decision-record-writer/SKILL.md": "4e157ca5db39d8b87df14ebe1c4e025e3fcdd887736d648d9874a92d09f640a5",
     ".agents/skills/harn-doc-audit/SKILL.md": "5becb9e568e5c6f82c7f860ddebe3ebba7d37e2e4f280fe44d2cb9dfe1b11688",
     ".agents/skills/harn-drift-detector/SKILL.md": "2b76589125e76d5dc3959fbba6f98b7c18b51d163216c6e4ce34cc477c2a6bf5",
-    ".agents/skills/harn-guide/SKILL.md": "2e96f996a86726d6fe2d2b254fb83102c398f135e74571563b8c3518c4a69983",
+    ".agents/skills/harn-guide/SKILL.md": "9c0de0ea39aec92ace05f80ec9deb19aba099b9f488273cc4ba51af8e61235f0",
     ".agents/skills/harn-handbook-writer/SKILL.md": "dc998e457e92f883cfc854fb45543df770be5f0fcbf088e50faf5b81e1e2bfca",
     ".agents/skills/harn-intent-writer/SKILL.md": "f7e22cc773a0c1ef16b2871af94f0d59eef6dcf3f9c846e71d46ec34ccb1b3b1",
     ".agents/skills/harn-readme-writer/SKILL.md": "adbc8a622d44f0c2b411c45bb3b31f108ec6a4f9378fd86fd5c84d337774f21c",
@@ -115,6 +115,6 @@
     ".opencode/commands/harn-workflow.md": "620488913f49b49b92698aa83b8194ab5bb7bfdf85441875b8d52fde1dba775a",
     "AGENTS.md": "881155366129b022798138e8e3aa926152815ca18f3e755773250878a45a06ac",
     "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
-    "docs/intents/README.md": "808e92e4dfd47c10208117b1f9ad94019a5804fe2614bef60a7b462ef5a110cb"
+    "docs/intents/README.md": "32d5ba81b071471cd93275c6568689cd93e392852775a6da7d3a061893bdccc1"
   }
 }

@@ -3,7 +3,7 @@ title: Work in parallel without colliding
 status: proposed
 actors: [maintainer, coding-agent]
 spec: ../spec/coding-agent-harness.md
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 ---
 
 # Work in parallel without colliding
@@ -15,13 +15,11 @@ an agent may use, and a project that ignores them works as before.
 
 ## Merge two branches without a conflict in a generated file
 
-status: proposed
-requires: generated-file
+status: implemented
+requires: generated-file, manifest
 creates: generated-file
-acceptance:
-- Two branches that each add an intent merge with no conflict in `docs/intents/README.md`.
-- After the merge, `lint:generated-fresh` passes with no manual step.
-- A project that did not opt in sees no change in its git configuration.
+anchors: src/cli/merge-driver.ts, src/cli/merge-generated.ts, tests/integration/merge-driver.test.ts
+spec: ../spec/coding-agent-harness.md#131-for-the-harnessed-project
 
 ## See what the other worktrees are changing
 

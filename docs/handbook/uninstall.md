@@ -6,10 +6,11 @@ tracks:
   - src/cli/uninstall.ts
   - src/cli/manifest.ts
   - src/cli/managed-paths.ts
+  - src/cli/merge-driver.ts
   - tests/integration/uninstall.test.ts
   - tests/integration/init-safe.test.ts
   - tests/integration/legacy-migration.test.ts
-last_reviewed: 2026-11-22
+last_reviewed: 2027-01-01
 ---
 
 # File lifecycle — handbook
@@ -28,6 +29,7 @@ Which files `init` writes or removes, what `uninstall` deletes, and the path che
 - The manifest says what the harness owns, never where it may write: a listed path still goes through the location and link checks. A hand-edited manifest can change which managed files get removed, never reach outside them.
 - `init` and `update` never overwrite a file outside the manifest or edited since it was written; `uninstall` keeps an edited generated file with `kept modified harness file`.
 - Directory pruning removes only folders left empty, stopping at the target root.
+- `uninstall` also takes the optional merge driver out of the clone's local git configuration ([merge driver](./merge-driver.md)): left behind, it would call a package that is no longer installed.
 
 ## Traps
 

@@ -15,3 +15,4 @@ What the code of `@vaubaan/harness` does not say: entry points, cross-file invar
 - [Updating a project](./project-update.md) — manifest migrations, backup and rollback, 1.x leftovers.
 - [Context view and review sessions](./context-view.md) — the graph, the offline page, the local review server and its traps.
 - [Lessons from reviews](./lessons.md) — what `lessons collect` reads, and why it reads pull requests.
+- [Merge driver for generated files](./merge-driver.md) — the optional git merge driver, what it merges from three versions, why it never renders.

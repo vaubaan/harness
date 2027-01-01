@@ -12,6 +12,7 @@ import { VERSION } from "../version.js";
 import { addCommand } from "./add.js";
 import { checkCommand } from "./check.js";
 import { initCommand } from "./init.js";
+import { DEFAULT_DRIVER_COMMAND, mergeDriverCommand, mergeFile } from "./merge-driver.js";
 import { renderCommand } from "./render.js";
 import {
   NEXT_EXIT,
@@ -175,7 +176,48 @@ program
     process.stdout.write(
       `removed ${result.filesRemoved.length} files and ${result.dirsPruned.length} empty dirs from ${targetDir}\n`,
     );
+    if (result.mergeDriverRemoved) process.stdout.write("merge driver removed from this clone\n");
     for (const w of result.warnings) process.stderr.write(`warning: ${w}\n`);
+  });
+
+program
+  .command("merge-driver")
+  .description(
+    "Optional: let git merge the generated files of two branches without a conflict. Registers a merge driver in this clone's local git configuration; nothing is committed",
+  )
+  .argument("[target-dir]", "root of the git repository", ".")
+  .option("--remove", "take the driver out of the local git configuration")
+  .option("--command <command>", "how git runs the harness CLI", DEFAULT_DRIVER_COMMAND)
+  .action((targetDir: string, opts: Record<string, string | boolean | undefined>) => {
+    const result = mergeDriverCommand({
+      targetDir,
+      remove: opts.remove === true,
+      command: opts.command as string | undefined,
+    });
+    if (result.installed) {
+      process.stdout.write(
+        `merge driver registered for this clone (${result.attributesPath} and the local git config); nothing to commit\n`,
+      );
+    } else {
+      process.stdout.write(
+        result.changed
+          ? "merge driver removed from this clone\n"
+          : "no merge driver in this clone\n",
+      );
+    }
+  });
+
+program
+  .command("merge-file", { hidden: true })
+  .description("The merge driver git calls: %O %A %B %P")
+  .argument("<base>")
+  .argument("<ours>")
+  .argument("<theirs>")
+  .argument("<path>")
+  .action((base: string, ours: string, theirs: string, path: string) => {
+    const result = mergeFile({ base, ours, theirs, path });
+    if (result.message) process.stderr.write(`${result.message}\n`);
+    process.exit(result.status);
   });
 
 program
